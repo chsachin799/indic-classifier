@@ -1,12 +1,12 @@
 # Project State
 
 ## Current Phase
-- **Phase 0:** Complete (pending final push & review)
-- **Next Phase:** Phase 1 — Baselines (TF-IDF + Linear) & evaluation harness
+- **Phase 1:** Complete
+- **Next Phase:** Phase 2 — Fine-tune teacher (Kaggle/Colab GPU)
 
 ## Phase Tracker
 - [x] Phase 0: Scaffold + dataset decision
-- [ ] Phase 1: Baselines (no deep learning) and evaluation harness
+- [x] Phase 1: Baselines (no deep learning) and evaluation harness
 - [ ] Phase 2: Fine-tune teacher (Kaggle/Colab GPU)
 - [ ] Phase 3: LLM few-shot baseline (free API)
 - [ ] Phase 4: Distillation (Kaggle/Colab GPU)

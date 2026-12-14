@@ -1,5 +1,8 @@
 # Local CPU dependencies (lightweight; no GPU torch)
 datasets>=2.18.0
+joblib>=1.3.0
+psutil>=5.9.0
 pyyaml>=6.0.1
+scikit-learn>=1.4.0
 ruff>=0.4.0
 pytest>=8.0.0

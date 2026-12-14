@@ -1,0 +1,270 @@
+{
+  "top_confused_pairs": [
+    {
+      "true_label": "qa_factoid",
+      "pred_label": "general_quirky",
+      "count": 10,
+      "examples": [
+        {
+          "id": "13280",
+          "text": "इंटरनेट पर आप जो भी जानकारी एकत्र कर सकते हैं क्या आप कृपया मुझे राष्ट्रपति कैनेडी की हत्या के बारे में सर्वोत्तम संभावित स्पष्टीकरण प्रदान कर सकते हैं"
+        },
+        {
+          "id": "13284",
+          "text": "मुझे रामानुजन और उनकी गणितीय यात्रा की कहानी बताओ"
+        },
+        {
+          "id": "13316",
+          "text": "निम्नलिखित प्रश्न आपको शिक्षक के लक्ष्यों और इच्छित कार्यों का विश्लेषण करने के लिए कहता है"
+        }
+      ]
+    },
+    {
+      "true_label": "general_quirky",
+      "pred_label": "qa_factoid",
+      "count": 9,
+      "examples": [
+        {
+          "id": "6249",
+          "text": "तुम कहाँ से हो"
+        },
+        {
+          "id": "6364",
+          "text": "मुझे भारत के बारे में कुछ बताओ"
+        },
+        {
+          "id": "6452",
+          "text": "कुत्तों की नस्लें जो सबसे अधिक हाइपोएलर्जेनिक हैं"
+        }
+      ]
+    },
+    {
+      "true_label": "general_quirky",
+      "pred_label": "news_query",
+      "count": 8,
+      "examples": [
+        {
+          "id": "6314",
+          "text": "चल क्या रहा है"
+        },
+        {
+          "id": "6422",
+          "text": "विकिपीडिया विषय"
+        },
+        {
+          "id": "6425",
+          "text": "क्या चल रहा है"
+        }
+      ]
+    },
+    {
+      "true_label": "general_quirky",
+      "pred_label": "calendar_set",
+      "count": 5,
+      "examples": [
+        {
+          "id": "42",
+          "text": "मुझे मेरी उपलब्ध स्मृति पर स्थिति दें"
+        },
+        {
+          "id": "6356",
+          "text": "मुझे शनिवार को पब में आमंत्रित किया गया"
+        },
+        {
+          "id": "6361",
+          "text": "मुझे एक अच्छा मादक पेय बताओ"
+        }
+      ]
+    },
+    {
+      "true_label": "news_query",
+      "pred_label": "qa_factoid",
+      "count": 5,
+      "examples": [
+        {
+          "id": "776",
+          "text": "भारत में भूकंप आता है तो बताओ"
+        },
+        {
+          "id": "2665",
+          "text": "बेघर होने के बारे में लखनऊ नगर परिषद क्या कर रही है"
+        },
+        {
+          "id": "2790",
+          "text": "क्या पिछली रात को यांकीस जीते"
+        }
+      ]
+    },
+    {
+      "true_label": "general_quirky",
+      "pred_label": "weather_query",
+      "count": 5,
+      "examples": [
+        {
+          "id": "6259",
+          "text": "आज मौसम गर्म है"
+        },
+        {
+          "id": "6502",
+          "text": "मैं बारिश में भीग गया"
+        },
+        {
+          "id": "6628",
+          "text": "पूर्वानुमान दरें"
+        }
+      ]
+    },
+    {
+      "true_label": "calendar_query",
+      "pred_label": "calendar_set",
+      "count": 5,
+      "examples": [
+        {
+          "id": "6414",
+          "text": "मेरी साप्ताहिक योजना"
+        },
+        {
+          "id": "6827",
+          "text": "क्या आपने कल रात नौ बजे राम के साथ कोई मीटिंग जोड़ी है"
+        },
+        {
+          "id": "6991",
+          "text": "नवीनतम आयोजन"
+        }
+      ]
+    },
+    {
+      "true_label": "calendar_query",
+      "pred_label": "general_quirky",
+      "count": 5,
+      "examples": [
+        {
+          "id": "7223",
+          "text": "समीर मेरे दोस्त के बिज़नस के उदघाटन की डेट बताओ मुझे"
+        },
+        {
+          "id": "8061",
+          "text": "आज रात डिनर पार्टी कितने बजे शुरू होगी"
+        },
+        {
+          "id": "8152",
+          "text": "मंगलवार रात के concert के बारे में मुझे जानकारी दो"
+        }
+      ]
+    },
+    {
+      "true_label": "general_quirky",
+      "pred_label": "qa_definition",
+      "count": 4,
+      "examples": [
+        {
+          "id": "5882",
+          "text": "किसी विशेष शब्द का मतलब"
+        },
+        {
+          "id": "13367",
+          "text": "शब्दों को परिभाषित करते समय थिसॉरस दें और इसे स्पष्ट करने के लिए वाक्य में उपयोग करें"
+        },
+        {
+          "id": "14408",
+          "text": "एक शब्द में खुद को परिभाषित करें"
+        }
+      ]
+    },
+    {
+      "true_label": "calendar_query",
+      "pred_label": "datetime_query",
+      "count": 4,
+      "examples": [
+        {
+          "id": "7381",
+          "text": "कृपया बाईस मार्च दो हज़ार सत्रह की तीसरी घटना की जाँच करें"
+        },
+        {
+          "id": "7945",
+          "text": "बीस नवंबर को क्या है"
+        },
+        {
+          "id": "8059",
+          "text": "क्या यह सप्ताह कचरा उठाने का सप्ताह है"
+        }
+      ]
+    }
+  ],
+  "weakest_classes": [
+    {
+      "label": "audio_volume_other",
+      "f1": 0.0,
+      "examples": []
+    },
+    {
+      "label": "cooking_query",
+      "f1": 0.4,
+      "examples": [
+        {
+          "id": "6613",
+          "text": "खाना पकाने के बारे में पूछने के बारे में सहायक",
+          "predicted_as": "cooking_recipe"
+        }
+      ]
+    },
+    {
+      "label": "general_quirky",
+      "f1": 0.4479,
+      "examples": [
+        {
+          "id": "42",
+          "text": "मुझे मेरी उपलब्ध स्मृति पर स्थिति दें",
+          "predicted_as": "calendar_set"
+        },
+        {
+          "id": "476",
+          "text": "आप कौन सी चीजें नहीं कर सकते",
+          "predicted_as": "calendar_remove"
+        },
+        {
+          "id": "3511",
+          "text": "रात का समय",
+          "predicted_as": "datetime_query"
+        }
+      ]
+    },
+    {
+      "label": "iot_hue_lighton",
+      "f1": 0.6,
+      "examples": [
+        {
+          "id": "1988",
+          "text": "अरे alexa मेरे अपार्टमेंट में डिस्को लाइट चालू करो और पार्टी शुरू करो",
+          "predicted_as": "play_music"
+        },
+        {
+          "id": "2470",
+          "text": "बत्तियाँ चालू करो",
+          "predicted_as": "iot_hue_lightup"
+        }
+      ]
+    },
+    {
+      "label": "music_likeness",
+      "f1": 0.625,
+      "examples": [
+        {
+          "id": "1621",
+          "text": "रेटिंग",
+          "predicted_as": "recommendation_locations"
+        },
+        {
+          "id": "1823",
+          "text": "अरिजीत सिंह मेरा पसंदीदा संगीतकार हैं",
+          "predicted_as": "play_music"
+        },
+        {
+          "id": "1877",
+          "text": "हैट गाना कमाल का था क्या आप इसे दोहरा सकते हैं",
+          "predicted_as": "music_query"
+        }
+      ]
+    }
+  ]
+}
