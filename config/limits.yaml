@@ -1,0 +1,21 @@
+# Free-tier service limits (update as platform quotas change)
+kaggle:
+  gpu_hours_per_week: 30
+  max_session_hours: 12
+  reset_schedule: "Saturday 00:00 UTC"
+  requires_phone_verification: true
+
+colab:
+  gpu_type: "T4 (dynamic)"
+  max_session_hours: 12
+  idle_timeout_minutes: 90
+
+llm_api:
+  provider: "openai-compatible (free tier, e.g. Groq / Gemini AI Studio)"
+  requests_per_minute: 15
+  requests_per_day: 1000
+  per_run_request_budget: 300
+
+huggingface:
+  hub_public_repo_limit: "unlimited"
+  spaces_free_cpu: "2 vCPU, 16 GB RAM, sleeps after 48h inactivity"

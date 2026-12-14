@@ -1,0 +1,5 @@
+# Local CPU dependencies (lightweight; no GPU torch)
+datasets>=2.18.0
+pyyaml>=6.0.1
+ruff>=0.4.0
+pytest>=8.0.0
