@@ -10,7 +10,7 @@ venv/
 env/
 
 # Data & large artifacts (never commit)
-data/
+/data/
 *.parquet
 *.arrow
 *.bin
@@ -18,9 +18,9 @@ data/
 *.onnx
 *.pt
 *.pth
-checkpoints/
-models/
-outputs/
+/checkpoints/
+/models/
+/outputs/
 
 # Secrets & environment
 .env
