@@ -1,0 +1,24 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "date_utc": "2026-12-16T18:45:21.988129+00:00",
+  "subset_size": 300,
+  "num_requests": 20,
+  "total_latency_sec": 81.63,
+  "avg_latency_per_request_sec": 4.08,
+  "input_tokens": 19191,
+  "output_tokens": 6353,
+  "invalid_label_count": 0,
+  "invalid_label_rate": 0.0,
+  "llm_fewshot": {
+    "accuracy": 0.8066666666666666,
+    "macro_f1": 0.791759464360861
+  },
+  "tfidf_on_subset": {
+    "accuracy": 0.7966666666666666,
+    "macro_f1": 0.7992049861862981
+  },
+  "muril_teacher_on_subset": {
+    "accuracy": 0.82,
+    "macro_f1": 0.8139918956533124
+  }
+}

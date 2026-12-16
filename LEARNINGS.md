@@ -17,3 +17,8 @@
 ## Phase 2 Learnings
 - **Teacher selection (`google/muril-base-cased`, `lr=1e-4`):** Selected on single-seed (`42`) validation `macro_f1` (`0.8357` vs `0.8310` for `xlm-roberta-base` `lr=3e-5`, and `0.8059` for TF-IDF). The `0.0047` `macro_f1` gap to XLM-R is too small to claim one backbone is better, and XLM-R's `best_epoch` was `15` (the final epoch).
 - **Error analysis vs TF-IDF:** MuRIL fixed `125` TF-IDF errors and broke `75` (`+50` net), with largest gains on `general_greet` (`sup=2`), `iot_hue_lighton` (`sup=5`), `iot_wemo_on` (`sup=7`), `audio_volume_mute` (`sup=15`), and `music_likeness` (`sup=16`), while regressing on `cooking_query` (`sup=2`, `0.4000` → `0.0000`) and a few low-support IoT/order classes.
+
+
+## Phase 3 Learnings
+- **LLM Few-Shot (`gemini-3.5-flash-lite`, 15-shot):** Achieved `0.8067` accuracy / `0.7918` macro-F1 on the 300-sample stratified validation subset with `0` invalid labels (`19,191` input tokens, `6,353` output tokens, `81.63s` total latency across 20 batched requests).
+- **Fair Subset Comparison:** On the exact same 300-sample subset, `gemini-3.5-flash-lite` trails the fine-tuned MuRIL teacher (`0.8140` macro-F1) and is roughly on par with TF-IDF (`0.7992` macro-F1), while costing ~4s/request and requiring external API calls.

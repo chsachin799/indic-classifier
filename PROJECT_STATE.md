@@ -50,3 +50,19 @@
   - `iot_coffee` (`sup=14`): `1.0000` → `0.9333` (`-0.0667`)
   - `iot_hue_lightdim` (`sup=17`): `0.9375` → `0.8750` (`-0.0625`)
   - `takeaway_order` (`sup=20`): `0.8108` → `0.7692` (`-0.0416`)
+
+
+## Phase 3 — LLM Few-Shot Baseline (Completed)
+
+- **Model:** `gemini-3.5-flash-lite` (free tier, `2026-12-16T18:45:22+00:00`)
+- **Evaluation Subset:** Fixed stratified validation subset of `300` samples (`results/val_subset_300_ids.json`). Test split was not touched.
+- **Prompting & Caching:** 15-shot examples from `train` split only, compact 60-label list, batched `15` utterances/request (`20` requests), cached on disk (`results/llm_cache/`).
+- **Operational Metrics:** `total_latency_sec=81.63` (`4.08s/req`), `input_tokens=19,191`, `output_tokens=6,353`, `invalid_label_count=0` (`0.0%`).
+
+### 300-Sample Stratified Validation Subset Comparison
+
+| System | Accuracy | Macro-F1 |
+|---|---:|---:|
+| `gemini-3.5-flash-lite` (15-shot) | 0.8067 | 0.7918 |
+| `baseline_tfidf` (TF-IDF + LogReg) | 0.7967 | 0.7992 |
+| `teacher` (`google/muril-base-cased`, `lr=1e-4`) | **0.8200** | **0.8140** |
