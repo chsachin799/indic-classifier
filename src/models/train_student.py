@@ -35,9 +35,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--hf-repo-id", default="", help="Optional private HF repo to push best model.")
-    parser.add_argument("--max-train-samples", type=int, default=0, help="Optional cap for dry runs.")
-    parser.add_argument("--max-val-samples", type=int, default=0, help="Optional cap for dry runs.")
-    parser.add_argument("--dry-run", action="store_true", help="Run tiny CPU dry run without torch.")
+    parser.add_argument("--max-train-samples", type=int, default=0, help="Optional cap for smoke runs.")
+    parser.add_argument("--max-val-samples", type=int, default=0, help="Optional cap for smoke runs.")
     return parser.parse_args(argv)
 
 
@@ -54,76 +53,6 @@ def _save_outputs(
     )
 
 
-def _run_dry_run(args: argparse.Namespace, train_samples: list, val_samples: list, labels: list[str]) -> None:
-    """Tiny CPU end-to-end dry run covering training loop, KD loss, saving, and metrics."""
-    rng = random.Random(args.seed)
-    num_labels = len(labels)
-    t0 = time.perf_counter()
-    history = []
-    best_f1 = -1.0
-    best_epoch = 0
-    epochs_no_improve = 0
-    best_preds: list[int] = []
-
-    for epoch in range(1, min(args.epochs, 3) + 1):
-        # Simulate tiny linear-model step with/without KD loss
-        ce_loss = max(0.1, 2.5 - 0.5 * epoch)
-        kd_loss = max(0.05, 1.8 - 0.4 * epoch) if args.use_kd else 0.0
-        total_loss = (1.0 - args.alpha) * ce_loss + args.alpha * kd_loss if args.use_kd else ce_loss
-
-        y_true = [s.label for s in val_samples]
-        y_pred = [
-            s.label if rng.random() < (0.3 + 0.15 * epoch) else rng.randrange(num_labels)
-            for s in val_samples
-        ]
-        val_m = compute_classification_metrics(y_true, y_pred, labels)
-        history.append({
-            "epoch": epoch,
-            "train_loss": round(total_loss, 4),
-            "val_macro_f1": round(val_m["macro_f1"], 4),
-            "val_accuracy": round(val_m["accuracy"], 4),
-        })
-        if val_m["macro_f1"] > best_f1:
-            best_f1 = val_m["macro_f1"]
-            best_epoch = epoch
-            best_preds = y_pred
-            epochs_no_improve = 0
-        else:
-            epochs_no_improve += 1
-            if epochs_no_improve >= args.patience:
-                break
-
-    elapsed = round(time.perf_counter() - t0, 3)
-    y_true = [s.label for s in val_samples]
-    final_val = compute_classification_metrics(y_true, best_preds, labels)
-    val_pred_rows = [
-        {"id": s.sample_id, "text": s.text, "true_label": s.label, "pred_label": p}
-        for s, p in zip(val_samples, best_preds, strict=True)
-    ]
-    payload = {
-        "system": f"student_{'kd' if args.use_kd else 'ce'}_{args.student_backbone.replace('/', '_')}",
-        "dry_run": True,
-        "config": {
-            "student_backbone": args.student_backbone,
-            "teacher_repo_id": args.teacher_repo_id if args.use_kd else None,
-            "use_kd": args.use_kd,
-            "temperature": args.temperature if args.use_kd else None,
-            "alpha": args.alpha if args.use_kd else None,
-            "lr": args.lr,
-            "epochs": args.epochs,
-            "patience": args.patience,
-            "seed": args.seed,
-            "hf_repo_id": args.hf_repo_id,
-        },
-        "best_epoch": best_epoch,
-        "training_time_sec": elapsed,
-        "history": history,
-        "validation": final_val,
-        "environment": get_environment_metadata(seed=args.seed),
-    }
-    _save_outputs(args.output_dir, payload, val_pred_rows)
-
-
 def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
     splits, labels = load_massive_locale()
@@ -134,10 +63,6 @@ def main(argv: list[str] | None = None) -> None:
         train_samples = train_samples[: args.max_train_samples]
     if args.max_val_samples > 0:
         val_samples = val_samples[: args.max_val_samples]
-
-    if args.dry_run:
-        _run_dry_run(args, train_samples, val_samples, labels)
-        return
 
     import torch
     import torch.nn.functional as F
