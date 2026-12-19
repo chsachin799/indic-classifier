@@ -57,7 +57,9 @@
   </table>
   <p class="muted">
     Note: Translated dataset (<code>AmazonScience/massive</code> <code>hi-IN</code>, CC-BY-4.0), 60 intents;
-    benchmark latency is from the author's laptop CPU.
+    benchmark latency is from the author's laptop CPU (native ONNX Runtime).
+    In-browser latency is WebAssembly and is not comparable to the benchmark table.
+    The first load downloads about 133 MB.
   </p>
 
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.min.js"></script>
