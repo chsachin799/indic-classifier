@@ -22,7 +22,7 @@
 ## Phase 2 — Teacher Selection (Completed)
 
 - **Frozen Teacher:** `google/muril-base-cased` (`lr=1e-4`, `epochs=15`, `patience=3`, `seed=42`, `best_epoch=10`)
-- **Teacher HF Repo ID (private):** `chsachin799/indic-muril-base-lr1e-4`
+- **Teacher HF Repo ID (private):** `chsachin/indic-muril-base-lr1e-4`
 - **Selection Criterion:** Validation `macro_f1` (single seed `42`). Test split was not touched.
 - **Caveat:** The validation `macro_f1` gap between MuRIL (`0.8357`) and XLM-R (`0.8310`) is too small (`+0.0047`) to claim one backbone is definitively better, and XLM-R's `best_epoch` was `15` (the last epoch).
 

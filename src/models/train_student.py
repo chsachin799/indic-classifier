@@ -17,7 +17,7 @@ from src.data.load import load_massive_locale
 from src.eval.metrics import compute_classification_metrics, get_environment_metadata
 
 DEFAULT_STUDENT = "distilbert/distilbert-base-multilingual-cased"
-DEFAULT_TEACHER = "chsachin799/indic-muril-base-lr1e-4"
+DEFAULT_TEACHER = "chsachin/indic-muril-base-lr1e-4"
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
