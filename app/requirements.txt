@@ -1,0 +1,5 @@
+gradio==5.23.1
+onnxruntime==1.21.0
+transformers==4.51.3
+huggingface_hub==0.30.2
+numpy==2.2.4

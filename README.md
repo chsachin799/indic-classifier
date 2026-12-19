@@ -1,5 +1,8 @@
 # Indic Intent Classification: Distillation & CPU Deployment (`hi-IN`)
 
+- **Public ONNX INT8 Model:** [chsachin/indic-distilbert-ce-int8-onnx](https://huggingface.co/chsachin/indic-distilbert-ce-int8-onnx)
+- **Local Gradio Demo:** `python -m app.app` (loads the public ONNX INT8 model on CPU)
+
 A reproducible benchmark comparing a TF-IDF + LinearSVC baseline, a 15-shot LLM baseline, a fine-tuned MuRIL teacher, and DistilBERT-multilingual students (CE vs. Knowledge Distillation) exported to ONNX fp32 and INT8 for CPU inference.
 
 ## Problem & Dataset
