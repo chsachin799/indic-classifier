@@ -24,6 +24,8 @@ Evaluated on `validation` (`n=2,033`) with `num_threads=4`, `warmup_runs=20`, `t
 
 ![Validation Macro-F1 vs CPU p50 Latency](results/pareto_macro_f1_vs_p50.png)
 
+- **15-shot LLM baseline (`gemini-3.5-flash-lite`):** Evaluated on a 300-sample stratified validation subset (`0.7918` macro-F1 / `0.8067` accuracy vs. `0.7992` macro-F1 for TF-IDF and `0.8140` for the MuRIL teacher on the same subset); not evaluated on the full validation split or the test set.
+
 ## Final Test Results (Phase 6, `--final`)
 
 Evaluated once on `test` (`n=2,974`) with 1,000-resample bootstrap 95% confidence intervals (`seed=42`), logged to `results/test_access_log.jsonl`.
@@ -38,7 +40,9 @@ Evaluated once on `test` (`n=2,974`) with 1,000-resample bootstrap 95% confidenc
 
 ## Honest Conclusion
 
-- **TF-IDF is a strong baseline here:** At `11.33 MB` and `1.38 ms` p50 batch-1 CPU latency, `baseline_tfidf` achieves `0.7580` test macro-F1 (`0.8070` accuracy), within ~3.1 macro-F1 points of the `913.90 MB` `teacher_fp32` model.
+- **TF-IDF is a strong baseline here:** At `11.33 MB` and `1.38 ms` p50 batch-1 CPU latency, `baseline_tfidf` achieves `0.7580` test macro-F1 (`0.8070` accuracy). `teacher_fp32` test accuracy (`0.8554`, 95% CI `0.8423–0.8689`) is above `baseline_tfidf` (`0.8070`, 95% CI `0.7932–0.8211`) with non-overlapping CIs, while their macro-F1 CIs overlap (`[0.7666, 0.8043]` vs. `[0.7269, 0.7757]`).
+- **Student INT8 vs. TF-IDF:** Differences between `student_kd_int8` (`0.7624`), `student_ce_int8` (`0.7750`), and `baseline_tfidf` (`0.7580`) are within the 95% CIs, so no student-beats-TF-IDF claim is made.
+- **Validation-to-test drop:** All systems dropped by roughly `0.05` macro-F1 from validation to test (`baseline_tfidf`: `-0.0479`, `teacher_fp32`: `-0.0466`, `teacher_int8`: `-0.0513`).
 - **KD gap is within noise:** On validation (single seed `42`), `student_kd` (`0.7902`) edged out `student_ce` (`0.7849`) by `+0.0053`, but on the final test split `student_ce_int8` (`0.7750`) scored higher than `student_kd_int8` (`0.7624`) with overlapping 95% CIs. We do not claim KD improves over CE here.
 
 ## Error Analysis
@@ -52,6 +56,8 @@ Evaluated once on `test` (`n=2,974`) with 1,000-resample bootstrap 95% confidenc
 - **300-sample LLM subset:** `gemini-3.5-flash-lite` (15-shot) was evaluated on a 300-sample stratified validation subset (`0.7918` macro-F1 / `0.8067` accuracy), not the full split.
 - **Translated dataset:** MASSIVE `hi-IN` is translated from English, which may not reflect natural Hindi phrasing.
 - **CPU benchmark noise (~30%):** Identical student architectures (`student_kd_fp32` at `9.99 ms` vs. `student_ce_fp32` at `13.00 ms`) show ~30% latency variance on CPU.
+- **Quantization recipe mismatch:** `teacher_int8` uses MatMul-only per-channel quantization while `student_kd_int8` and `student_ce_int8` use the earlier default dynamic INT8 recipe, so INT8 sizes and F1 drops are not directly comparable; the test set was already used once so students were not re-quantized.
+- **Unpaired bootstrap CIs:** The reported 95% confidence intervals are unpaired bootstrap intervals, not paired.
 
 ## Reproduction
 
