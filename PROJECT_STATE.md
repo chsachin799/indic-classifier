@@ -66,3 +66,15 @@
 | `gemini-3.5-flash-lite` (15-shot) | 0.8067 | 0.7918 |
 | `baseline_tfidf` (TF-IDF + LogReg) | 0.7967 | 0.7992 |
 | `teacher` (`google/muril-base-cased`, `lr=1e-4`) | **0.8200** | **0.8140** |
+
+
+## Phase 4 — Student Distillation (Completed)
+
+- **Student Backbone:** `distilbert/distilbert-base-multilingual-cased` (`lr=5e-5`, `epochs=15`, `patience=3`, `batch_size=32`, `seed=42`, single seed)
+- **Teacher:** `chsachin/indic-muril-base-lr1e-4` (`T=4.0`, `alpha=0.5` for KD)
+- **Note:** Single-seed (`42`) comparison only; the `+0.0053` validation `macro_f1` difference between KD and CE is within single-seed variance/noise, so we do not claim KD helps over CE. Test split was not touched.
+
+| System | Config | Val Macro-F1 | Val Accuracy | Best Epoch | Train Time (s) |
+|---|---|---:|---:|---:|---:|
+| `student_ce` | Cross-Entropy only | 0.7849 | 0.8318 | 13 | 552.97 |
+| `student_kd` | Knowledge Distillation (`T=4.0`, `alpha=0.5`) | 0.7902 | 0.8396 | 15 | 636.02 |

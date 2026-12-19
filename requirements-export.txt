@@ -1,0 +1,9 @@
+# ONNX export, INT8 quantization, and plotting dependencies (CPU-only)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2.0
+transformers>=4.40.0
+onnx>=1.16.0
+onnxscript>=0.1.0
+onnxruntime>=1.17.0
+python-dotenv>=1.0.0
+matplotlib>=3.8.0

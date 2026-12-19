@@ -23,3 +23,7 @@
 - **LLM Few-Shot (`gemini-3.5-flash-lite`, 15-shot):** Achieved `0.8067` accuracy / `0.7918` macro-F1 on the 300-sample stratified validation subset with `0` invalid labels (`19,191` input tokens, `6,353` output tokens, `81.63s` total latency across 20 batched requests).
 - **Fair Subset Comparison:** On the exact same 300-sample subset, `gemini-3.5-flash-lite` trails the fine-tuned MuRIL teacher (`0.8140` macro-F1) and is roughly on par with TF-IDF (`0.7992` macro-F1), while costing ~4s/request and requiring external API calls.
 - **Phase 4 Smoke Runs:** Real CE and KD training are verified on Kaggle GPU with `--max-train-samples 64 --max-val-samples 32 --epochs 1` (outputting to `/kaggle/working/smoke/`) before launching the full 15-epoch runs.
+
+
+## Phase 4 Learnings
+- **Student CE vs KD (single seed `42`):** `student_ce` achieved `0.7849` macro-F1 / `0.8318` accuracy (`best_epoch=13`, `552.97s`), while `student_kd` achieved `0.7902` macro-F1 / `0.8396` accuracy (`best_epoch=15`, `636.02s`). The `+0.0053` macro-F1 difference is within noise for a single seed, so we do not claim KD helps over CE.
