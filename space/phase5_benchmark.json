@@ -1,0 +1,191 @@
+[
+  {
+    "system": "baseline_tfidf",
+    "macro_f1": 0.8059,
+    "accuracy": 0.8288,
+    "pt_agreement": null,
+    "model_size_mb": 11.33,
+    "p50_b1_ms": 1.38,
+    "p95_b1_ms": 2.77,
+    "p50_b32_ms": 2.76,
+    "p95_b32_ms": 4.83,
+    "peak_rss_mb": 419.57,
+    "hardware": {
+      "cpu_model": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "physical_cores": 2,
+      "logical_cores": 4,
+      "total_ram_gb": 7.8
+    },
+    "protocol": {
+      "num_threads": 4,
+      "warmup_runs": 20,
+      "timed_runs": 200,
+      "batch_sizes": [
+        1,
+        32
+      ]
+    }
+  },
+  {
+    "system": "teacher_fp32",
+    "macro_f1": 0.8357,
+    "accuracy": 0.8534,
+    "pt_agreement": 1.0,
+    "model_size_mb": 913.9,
+    "p50_b1_ms": 19.0,
+    "p95_b1_ms": 38.61,
+    "p50_b32_ms": 772.66,
+    "p95_b32_ms": 960.86,
+    "peak_rss_mb": 879.7,
+    "hardware": {
+      "cpu_model": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "physical_cores": 2,
+      "logical_cores": 4,
+      "total_ram_gb": 7.8
+    },
+    "protocol": {
+      "num_threads": 4,
+      "warmup_runs": 20,
+      "timed_runs": 200,
+      "batch_sizes": [
+        1,
+        32
+      ]
+    }
+  },
+  {
+    "system": "teacher_int8",
+    "macro_f1": 0.823,
+    "accuracy": 0.8416,
+    "pt_agreement": null,
+    "model_size_mb": 669.34,
+    "p50_b1_ms": 12.13,
+    "p95_b1_ms": 29.1,
+    "p50_b32_ms": 386.21,
+    "p95_b32_ms": 650.61,
+    "peak_rss_mb": 894.5,
+    "hardware": {
+      "cpu_model": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "physical_cores": 2,
+      "logical_cores": 4,
+      "total_ram_gb": 7.8
+    },
+    "protocol": {
+      "num_threads": 4,
+      "warmup_runs": 20,
+      "timed_runs": 200,
+      "batch_sizes": [
+        1,
+        32
+      ]
+    }
+  },
+  {
+    "system": "student_kd_fp32",
+    "macro_f1": 0.7902,
+    "accuracy": 0.8396,
+    "pt_agreement": 1.0,
+    "model_size_mb": 519.91,
+    "p50_b1_ms": 9.99,
+    "p95_b1_ms": 15.2,
+    "p50_b32_ms": 747.7,
+    "p95_b32_ms": 930.35,
+    "peak_rss_mb": 554.3,
+    "hardware": {
+      "cpu_model": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "physical_cores": 2,
+      "logical_cores": 4,
+      "total_ram_gb": 7.8
+    },
+    "protocol": {
+      "num_threads": 4,
+      "warmup_runs": 20,
+      "timed_runs": 200,
+      "batch_sizes": [
+        1,
+        32
+      ]
+    }
+  },
+  {
+    "system": "student_kd_int8",
+    "macro_f1": 0.7654,
+    "accuracy": 0.8323,
+    "pt_agreement": null,
+    "model_size_mb": 132.72,
+    "p50_b1_ms": 6.19,
+    "p95_b1_ms": 15.92,
+    "p50_b32_ms": 396.16,
+    "p95_b32_ms": 607.77,
+    "peak_rss_mb": 529.76,
+    "hardware": {
+      "cpu_model": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "physical_cores": 2,
+      "logical_cores": 4,
+      "total_ram_gb": 7.8
+    },
+    "protocol": {
+      "num_threads": 4,
+      "warmup_runs": 20,
+      "timed_runs": 200,
+      "batch_sizes": [
+        1,
+        32
+      ]
+    }
+  },
+  {
+    "system": "student_ce_fp32",
+    "macro_f1": 0.7849,
+    "accuracy": 0.8318,
+    "pt_agreement": 1.0,
+    "model_size_mb": 519.91,
+    "p50_b1_ms": 13.0,
+    "p95_b1_ms": 24.16,
+    "p50_b32_ms": 1007.11,
+    "p95_b32_ms": 1555.73,
+    "peak_rss_mb": 559.19,
+    "hardware": {
+      "cpu_model": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "physical_cores": 2,
+      "logical_cores": 4,
+      "total_ram_gb": 7.8
+    },
+    "protocol": {
+      "num_threads": 4,
+      "warmup_runs": 20,
+      "timed_runs": 200,
+      "batch_sizes": [
+        1,
+        32
+      ]
+    }
+  },
+  {
+    "system": "student_ce_int8",
+    "macro_f1": 0.7706,
+    "accuracy": 0.8219,
+    "pt_agreement": null,
+    "model_size_mb": 132.72,
+    "p50_b1_ms": 4.4,
+    "p95_b1_ms": 14.29,
+    "p50_b32_ms": 384.9,
+    "p95_b32_ms": 640.55,
+    "peak_rss_mb": 522.9,
+    "hardware": {
+      "cpu_model": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "physical_cores": 2,
+      "logical_cores": 4,
+      "total_ram_gb": 7.8
+    },
+    "protocol": {
+      "num_threads": 4,
+      "warmup_runs": 20,
+      "timed_runs": 200,
+      "batch_sizes": [
+        1,
+        32
+      ]
+    }
+  }
+]

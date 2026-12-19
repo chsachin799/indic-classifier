@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indic Intent Classifier (hi-IN, ONNX INT8)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; line-height: 1.5; }
+    h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    .muted { color: #6b7280; font-size: 0.9rem; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin: 1rem 0; background: #fafafa; }
+    input[type="text"] { width: 100%; padding: 0.6rem; font-size: 1rem; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; }
+    button { margin-top: 0.6rem; padding: 0.55rem 1.2rem; font-size: 0.95rem; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    button:disabled { background: #93c5fd; cursor: not-allowed; }
+    .examples { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+    .ex-btn { background: #e5e7eb; color: #111827; font-size: 0.85rem; padding: 0.35rem 0.7rem; margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
+    th, td { border: 1px solid #e5e7eb; padding: 0.45rem 0.6rem; text-align: left; }
+    th { background: #f3f4f6; }
+    #status { font-weight: 500; color: #b45309; margin-bottom: 0.5rem; }
+    #output { margin-top: 0.75rem; font-family: ui-monospace, monospace; font-size: 0.9rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Indic Intent Classifier (<code>hi-IN</code>, ONNX INT8)</h1>
+  <p class="muted">
+    Runs <code>chsachin/indic-distilbert-ce-int8-onnx</code> fully in your browser via ONNX Runtime Web.
+    (<a href="https://huggingface.co/chsachin/indic-distilbert-ce-int8-onnx" target="_blank">Model Repo</a>)
+  </p>
+
+  <div class="card">
+    <div id="status">Model loading (about 133 MB, first load only)...</div>
+    <input id="utterance" type="text" value="लाइट्स को बंद कर दो" placeholder="Enter a Hindi utterance..." />
+    <div class="examples">
+      <button class="ex-btn" data-text="लाइट्स को बंद कर दो">लाइट्स को बंद कर दो</button>
+      <button class="ex-btn" data-text="कल सुबह सात बजे का अलार्म लगाओ">कल सुबह सात बजे का अलार्म लगाओ</button>
+      <button class="ex-btn" data-text="आज दिल्ली का मौसम कैसा है">आज दिल्ली का मौसम कैसा है</button>
+      <button class="ex-btn" data-text="मुझे एक कप कॉफी चाहिए">मुझे एक कप कॉफी चाहिए</button>
+      <button class="ex-btn" data-text="ताज़ा खबरें सुनाओ">ताज़ा खबरें सुनाओ</button>
+    </div>
+    <button id="predict-btn" disabled>Classify</button>
+    <div id="output"></div>
+  </div>
+
+  <h2>Benchmark Comparison (Test Split <code>n=2,974</code> &amp; Laptop CPU)</h2>
+  <table id="results-table">
+    <thead>
+      <tr>
+        <th>System</th>
+        <th>Test Macro-F1</th>
+        <th>Test Accuracy</th>
+        <th>Size (MB)</th>
+        <th>p50 Latency (ms)</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <p class="muted">
+    Note: Translated dataset (<code>AmazonScience/massive</code> <code>hi-IN</code>, CC-BY-4.0), 60 intents;
+    benchmark latency is from the author's laptop CPU.
+  </p>
+
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.min.js"></script>
+  <script type="module">
+    import { AutoTokenizer } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0";
+
+    const MODEL_REPO = "chsachin/indic-distilbert-ce-int8-onnx";
+    const MODEL_URL = `https://huggingface.co/${MODEL_REPO}/resolve/main/model.onnx`;
+    const CONFIG_URL = `https://huggingface.co/${MODEL_REPO}/resolve/main/config.json`;
+
+    const statusEl = document.getElementById("status");
+    const btn = document.getElementById("predict-btn");
+    const inputEl = document.getElementById("utterance");
+    const outputEl = document.getElementById("output");
+
+    document.querySelectorAll(".ex-btn").forEach((b) => {
+      b.addEventListener("click", () => { inputEl.value = b.dataset.text; });
+    });
+
+    async function loadResultsTable() {
+      const [testRes, benchRes] = await Promise.all([
+        fetch("./phase6_final_test.json").then((r) => r.json()),
+        fetch("./phase5_benchmark.json").then((r) => r.json()),
+      ]);
+      const testMap = Object.fromEntries(testRes.map((r) => [r.system, r]));
+      const benchMap = Object.fromEntries(benchRes.map((r) => [r.system, r]));
+      const order = ["baseline_tfidf", "teacher_fp32", "teacher_int8", "student_ce_int8", "student_kd_int8"];
+      const tbody = document.querySelector("#results-table tbody");
+      for (const sys of order) {
+        const t = testMap[sys];
+        const b = benchMap[sys];
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${sys}</td><td>${t.macro_f1.toFixed(4)}</td><td>${t.accuracy.toFixed(4)}</td><td>${b.model_size_mb.toFixed(2)}</td><td>${b.p50_b1_ms.toFixed(2)}</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    let tokenizer, session, id2label;
+
+    async function init() {
+      await loadResultsTable();
+      try {
+        const [cfg, tok, sess] = await Promise.all([
+          fetch(CONFIG_URL).then((r) => r.json()),
+          AutoTokenizer.from_pretrained(MODEL_REPO),
+          ort.InferenceSession.create(MODEL_URL, { executionProviders: ["wasm"] }),
+        ]);
+        id2label = cfg.id2label;
+        tokenizer = tok;
+        session = sess;
+        statusEl.textContent = "Model ready (loaded in browser).";
+        statusEl.style.color = "#15803d";
+        btn.disabled = false;
+      } catch (err) {
+        statusEl.textContent = `Failed to load model: ${err.message}`;
+        statusEl.style.color = "#b91c1c";
+      }
+    }
+
+    function topK(logits, k = 3) {
+      const arr = Array.from(logits);
+      const maxVal = Math.max(...arr);
+      const exps = arr.map((v) => Math.exp(v - maxVal));
+      const sum = exps.reduce((a, b) => a + b, 0);
+      const probs = exps.map((e, i) => ({ label: id2label[String(i)], prob: e / sum }));
+      probs.sort((a, b) => b.prob - a.prob);
+      return probs.slice(0, k);
+    }
+
+    btn.addEventListener("click", async () => {
+      const text = inputEl.value.trim();
+      if (!text) return;
+      const t0 = performance.now();
+      const enc = await tokenizer(text, { padding: true, truncation: true, max_length: 128 });
+      const inputIds = new ort.Tensor("int64", BigInt64Array.from(enc.input_ids.data, (x) => BigInt(x)), enc.input_ids.dims);
+      const attnMask = new ort.Tensor("int64", BigInt64Array.from(enc.attention_mask.data, (x) => BigInt(x)), enc.attention_mask.dims);
+      const out = await session.run({ input_ids: inputIds, attention_mask: attnMask });
+      const latency = (performance.now() - t0).toFixed(2);
+      const top3 = topK(out.logits.data, 3);
+      outputEl.textContent = top3.map((x) => `${x.label}: ${x.prob.toFixed(4)}`).join("\n") + `\nLatency (in-browser): ${latency} ms`;
+    });
+
+    init();
+  </script>
+</body>
+</html>

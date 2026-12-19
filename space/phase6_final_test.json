@@ -1,0 +1,72 @@
+[
+  {
+    "system": "baseline_tfidf",
+    "num_samples": 2974,
+    "macro_f1": 0.758,
+    "macro_f1_ci95": [
+      0.7269,
+      0.7757
+    ],
+    "accuracy": 0.807,
+    "accuracy_ci95": [
+      0.7932,
+      0.8211
+    ]
+  },
+  {
+    "system": "teacher_fp32",
+    "num_samples": 2974,
+    "macro_f1": 0.7891,
+    "macro_f1_ci95": [
+      0.7666,
+      0.8043
+    ],
+    "accuracy": 0.8554,
+    "accuracy_ci95": [
+      0.8423,
+      0.8689
+    ]
+  },
+  {
+    "system": "teacher_int8",
+    "num_samples": 2974,
+    "macro_f1": 0.7717,
+    "macro_f1_ci95": [
+      0.7447,
+      0.7871
+    ],
+    "accuracy": 0.8403,
+    "accuracy_ci95": [
+      0.8268,
+      0.8544
+    ]
+  },
+  {
+    "system": "student_kd_int8",
+    "num_samples": 2974,
+    "macro_f1": 0.7624,
+    "macro_f1_ci95": [
+      0.7333,
+      0.7799
+    ],
+    "accuracy": 0.8204,
+    "accuracy_ci95": [
+      0.807,
+      0.8346
+    ]
+  },
+  {
+    "system": "student_ce_int8",
+    "num_samples": 2974,
+    "macro_f1": 0.775,
+    "macro_f1_ci95": [
+      0.7403,
+      0.7942
+    ],
+    "accuracy": 0.8174,
+    "accuracy_ci95": [
+      0.8033,
+      0.8315
+    ]
+  }
+]
