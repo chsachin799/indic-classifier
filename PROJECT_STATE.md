@@ -78,3 +78,8 @@
 |---|---|---:|---:|---:|---:|
 | `student_ce` | Cross-Entropy only | 0.7849 | 0.8318 | 13 | 552.97 |
 | `student_kd` | Knowledge Distillation (`T=4.0`, `alpha=0.5`) | 0.7902 | 0.8396 | 15 | 636.02 |
+
+
+## Phase 6 — Final Test Evaluation (Finalists Locked Before `--final`)
+
+- **Locked Finalists:** `baseline_tfidf`, `teacher_fp32`, `teacher_int8` (recovered via per-channel MatMul-only INT8), `student_kd_int8`, `student_ce_int8`.

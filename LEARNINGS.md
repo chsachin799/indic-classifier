@@ -27,3 +27,9 @@
 
 ## Phase 4 Learnings
 - **Student CE vs KD (single seed `42`):** `student_ce` achieved `0.7849` macro-F1 / `0.8318` accuracy (`best_epoch=13`, `552.97s`), while `student_kd` achieved `0.7902` macro-F1 / `0.8396` accuracy (`best_epoch=15`, `636.02s`). The `+0.0053` macro-F1 difference is within noise for a single seed, so we do not claim KD helps over CE.
+
+## Phase 5 Learnings
+- **Teacher INT8 recovery:** Default dynamic INT8 quantization collapsed `teacher_int8` (`0.4771` macro-F1 / `0.5475` acc). Switching to per-channel quantization on `MatMul` nodes only (`per_channel=True`, `op_types_to_quantize=["MatMul"]`, leaving embeddings and LayerNorm in fp32) recovered validation `macro_f1` to `0.8230` (`0.8416` acc).
+- **Benchmark noise (~30%):** Identical architectures (`student_kd_fp32` at `9.99 ms` vs `student_ce_fp32` at `13.00 ms` p50 batch-1) show ~30% latency variance on CPU, so small latency differences are benchmark noise rather than real speedups.
+- **INT8 student F1 drop:** Dynamic INT8 quantization slightly reduced student validation `macro_f1` (`student_kd`: `0.7902` → `0.7654`; `student_ce`: `0.7849` → `0.7706`).
+- **Model size:** Student size (`519.91 MB` fp32, `132.72 MB` INT8) is dominated by the multilingual DistilBERT embedding matrix.
