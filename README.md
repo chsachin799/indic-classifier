@@ -2,7 +2,12 @@
 
 - **Public ONNX INT8 Model:** [chsachin/indic-distilbert-ce-int8-onnx](https://huggingface.co/chsachin/indic-distilbert-ce-int8-onnx)
 - **Live Browser Demo (Static HF Space, ONNX Runtime Web):** [chsachin/indic-intent-classifier](https://huggingface.co/spaces/chsachin/indic-intent-classifier) (downloads ~133 MB on first load; WebAssembly latency is not comparable to the native CPU benchmark table)
-- **Local Gradio Demo:** `python -m app.app` (loads the public ONNX INT8 model on CPU)
+- **Local Gradio Demo** (loads the public ONNX INT8 model on CPU):
+  ```powershell
+  python -m venv .venv-app
+  .venv-app\Scripts\pip install -r app/requirements.txt
+  .venv-app\Scripts\python -m app.app
+  ```
 
 A reproducible benchmark comparing a TF-IDF + LinearSVC baseline, a 15-shot LLM baseline, a fine-tuned MuRIL teacher, and DistilBERT-multilingual students (CE vs. Knowledge Distillation) exported to ONNX fp32 and INT8 for CPU inference.
 

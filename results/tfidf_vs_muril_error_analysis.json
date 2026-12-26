@@ -1,0 +1,9 @@
+{
+  "split": "validation",
+  "n": 2033,
+  "both_right": 1610,
+  "both_wrong": 223,
+  "muril_fixed": 125,
+  "muril_broke": 75,
+  "net": 50
+}
